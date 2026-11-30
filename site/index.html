@@ -1461,14 +1461,14 @@ function renderMetrics(i, want) {
   let cur = G[0].metrics[0], startMet = 0;
   const head = m => { $('#mhead').innerHTML = `<span class="mh-ic">${i.iconInv}</span><div><div class="mh-k">${esc(i.code + ' · ' + i.title)}</div><div class="mh-t">${esc(m.code + '  ' + m.name)}</div></div>`; };
   let upd = () => {};
-  const show = m => { cur = m; CUR_METRIC = m.code; head(m); setDashboard(m.page, `${i.code} ${i.title} · ${m.code}`, MTIP(i), m.src, m.smooth, m.about); history.replaceState(null, '', '#/indicator/' + i.code + '/' + m.page); flash(); upd(); };
+  const show = m => { cur = m; CUR_METRIC = m.code; head(m); trackMetric(i, m); setDashboard(m.page, `${i.code} ${i.title} · ${m.code}`, MTIP(i), m.src, m.smooth, m.about); history.replaceState(null, '', '#/indicator/' + i.code + '/' + m.page); flash(); upd(); };
   const fill = () => {
     met.innerHTML = G[sub.value].metrics.map((m, k) => `<option value="${k}">${esc(num(m.code) + '. ' + m.name)}</option>`).join('');
   };
   if (want) G.forEach((g, k) => g.metrics.forEach((m, n) => { if (m.page === want) { cur = m; sub.value = k; startMet = n; } }));
   fill();
   if (startMet) met.value = startMet;
-  head(cur); CUR_METRIC = cur.code;
+  head(cur); CUR_METRIC = cur.code; trackMetric(i, cur);
   flash();
   sub.onchange = () => { fill(); show(G[sub.value].metrics[0]); };
   met.onchange = () => show(G[sub.value].metrics[met.value]);
@@ -1482,6 +1482,7 @@ function renderMetrics(i, want) {
     const sc = document.createElement('script'); sc.src = 'metric_data.js'; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc);
   });
   $('#mpDl').onclick = () => loadRows().then(() => {
+    track('download/' + cur.code, 'Download ' + cur.code + ' ' + cur.name, true);
     const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
     const g = G[sub.value], rows = window.METRIC_ROWS[cur.page] || [];
     const lines = [['Indicator', 'Sub-indicator', 'Metric code', 'Metric', 'Series', 'Period', 'Value', 'Unit', 'Source'].map(q).join(',')]
@@ -1768,6 +1769,28 @@ addEventListener('keydown', e => {
   else if (e.key === 'Escape') closeSearch();
 });
 
+// ---- Usage statistics (GoatCounter: free for non-profits, no cookies, no personal data, so no consent banner). Set the site code to switch it on; empty = nothing is sent.
+const TRACK = {code: 'nationalindex'};
+function track(path, title, event) {
+  if (!TRACK.code || location.protocol === 'file:' || /^(localhost|127\.)/.test(location.hostname)) return;
+  try { if (localStorage.getItem('skipgc')) return; } catch (e) {}     // open the site once with #toggle-goatcounter to leave your own visits out
+  const send = () => window.goatcounter && window.goatcounter.count({path, title: title || path, event: !!event});
+  if (window.goatcounter && window.goatcounter.count) return send();
+  if (!window.__gcLoading) {
+    window.__gcLoading = true;
+    window.goatcounter = {no_onload: true, endpoint: 'https://' + TRACK.code + '.goatcounter.com/count'};
+    const sc = document.createElement('script'); sc.async = true; sc.src = 'https://gc.zgo.at/count.js'; document.head.appendChild(sc);
+  }
+  let n = 0; const t = setInterval(() => { if (window.goatcounter && window.goatcounter.count) { clearInterval(t); send(); } else if (++n > 50) clearInterval(t); }, 200);
+}
+function trackPage(kind, arg) {
+  const names = {block: 'Block', faq: 'FAQ', explore: 'Explore', guide: 'How-to Guide', acknowledgments: 'Acknowledgments', metrics: 'Metric list'};
+  if (kind === 'indicator') return;                       // indicators are counted per metric (trackMetric)
+  const path = kind === 'block' ? '/block/' + arg : kind in names ? '/' + kind : '/';
+  track(path, kind === 'block' ? 'Block ' + ((B[arg] || {}).name || arg) : names[kind] || 'Home');
+}
+function trackMetric(i, m) { track('/indicator/' + i.code + '/' + m.code, i.code + ' ' + i.title + ' · ' + m.code + ' ' + m.name); }
+
 function route() {
   CUR_METRIC = null;
   { const t = document.getElementById('idTiles'); if (t) t.remove(); document.body.className = document.body.className.replace(/\bilay-\w+/g, '').trim(); }
@@ -1787,6 +1810,7 @@ function route() {
   else if (kind === 'metrics') viewMetrics();
   else if (kind === 'indicator') viewIndicator(decodeURIComponent(arg || ''), decodeURIComponent(met || ''));
   else viewHome();
+  trackPage(kind, arg);
   document.title = (kind === 'faq' || kind === 'guide' ? 'How-to Guide · ' : kind === 'acknowledgments' ? 'Acknowledgments · ' : kind === 'explore' ? 'Explore · ' : kind === 'metrics' ? 'Metric list · ' : '') + (kind === 'indicator' && I[arg] ? I[arg].code + ' ' + I[arg].title + ' · ' :
                     kind === 'block' && B[arg] ? B[arg].name + ' · ' : '') + 'National Index on Agri-Food Performance';
 }
