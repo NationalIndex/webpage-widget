@@ -1773,7 +1773,7 @@ function track(path, title, event) {
   if (window.goatcounter && window.goatcounter.count) return send();
   if (!window.__gcLoading) {
     window.__gcLoading = true;
-    window.goatcounter = {no_onload: true, endpoint: 'https://' + TRACK.code + '.goatcounter.com/count'};
+    window.goatcounter = {no_onload: true, allow_frame: true, endpoint: 'https://' + TRACK.code + '.goatcounter.com/count'};
     const sc = document.createElement('script'); sc.async = true; sc.src = 'https://gc.zgo.at/count.js'; document.head.appendChild(sc);
   }
   let n = 0; const t = setInterval(() => { if (window.goatcounter && window.goatcounter.count) { clearInterval(t); send(); } else if (++n > 50) clearInterval(t); }, 200);
