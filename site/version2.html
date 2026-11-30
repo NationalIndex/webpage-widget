@@ -1656,6 +1656,14 @@ function viewAck() {
     <p>Special thanks are extended to the partners who reviewed the draft indicator narratives and sent comments on the text, the charts and the data. Their feedback corrected errors, sharpened the wording and pointed to where the Index can improve.</p>
     <ul class="ack-list">${A.reviewers.map(r => `<li><b>${esc(r.name)}</b>${r.org ? ` &ndash; <span>${esc(r.org)}</span>` : ''}</li>`).join('')}${(A.reviewer_orgs || []).map(o => `<li><b>${esc(o)}</b></li>`).join('')}</ul>
     <p>Their contributions ensured that the Index is not only a technical compilation of metrics but also an accessible and meaningful resource that highlights both what is known and where knowledge gaps remain.</p>
+    <h2><span class="ak">E</span>Strategic partners</h2>
+    <p>We would also like to acknowledge the partners who provided support in the production of the Index and its launch:</p>
+    <ul class="ack-list">
+      <li><b>Communication</b> &ndash; <span>Winston Wilmont</span></li>
+      <li><b>Creative design</b> &ndash; <span>Short Stop</span></li>
+      <li><b>Web development</b> &ndash; <span>Janice Van Eck and Merak Systems</span></li>
+    </ul>
+    <p>Their support helped bring the Index to its audience.</p>
   </section>`, 'acknowledgments');
 }
 
