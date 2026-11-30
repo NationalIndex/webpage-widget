@@ -1640,6 +1640,13 @@ function viewAck() {
     <h1>Acknowledgments</h1>
     <p class="lead">The National Index on Agri-Food Performance is built with the time, data and expertise of many people and organizations. The Centre for Agri-Food Benchmarking thanks everyone who made Index 2.0 possible.</p>
         ${A.lead ? `<h2 class="ack-lh">Project team</h2><p>This project was led by the team at the ${esc(A.lead.org)}:</p><ul class="ack-list ack-team">${A.lead.people.map(n => `<li><b>${esc(n.name)}</b> &ndash; <span>${esc(n.role)}</span></li>`).join('')}</ul>` : ''}
+    <h2 class="ack-lh">Authors</h2>
+    <p>The authors of this update of the Index are:</p>
+    <ul class="ack-list ack-team">
+      <li><b>Eduardo Melo</b> &ndash; <span>Centre for Agri-Food Benchmarking</span></li>
+      <li><b>Margaret Zafiriou</b> &ndash; <span>Canadian Agri-Food Policy Institute</span></li>
+      <li><b>Rokhaya Sow</b> &ndash; <span>Centre for Agri-Food Benchmarking</span></li>
+    </ul>
     <h2><span class="ak">A</span>Funding &amp; in-kind support</h2>
     <p>This work gratefully acknowledges:</p>
     ${logos ? `<div class="ack-logos">${logos}</div>` : ''}
