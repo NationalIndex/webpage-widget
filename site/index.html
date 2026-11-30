@@ -1647,20 +1647,18 @@ function viewAck() {
       <li><b>Margaret Zafiriou</b> &ndash; <span>Canadian Agri-Food Policy Institute</span></li>
       <li><b>Rokhaya Sow</b> &ndash; <span>Centre for Agri-Food Benchmarking</span></li>
     </ul>
-    <h2><span class="ak">A</span>In-kind support</h2>
-    <p>The Centre for Agri-Food Benchmarking gratefully acknowledges the generous in-kind contributions from Partner organizations that supported this update. Their expertise, commitment to data sharing, and continued engagement were vital to maintaining the collaborative foundation of this work.</p>
-    <h2><span class="ak">B</span>Indicator review: metrics identification and selection</h2>
+    <h2><span class="ak">A</span>Indicator review: metrics identification and selection</h2>
     <p>We extend our sincere appreciation to the members of the four Sustainability Blocks (Environment, Food Integrity, Economic, and Societal Well-Being) and to all partners who took part in the indicator review meetings: the block committee meetings and the seven indicator working groups (Soil Health, Biodiversity and Agrobiodiversity, Crop Inputs Use and Management, Financial Vibrancy and Resiliency, Decent Work for People, Nutrition Information and Safe Food). In these meetings the indicator scopes were refined, and data sources and metrics were identified, discussed and recommended.</p>
     <p>Their collective expertise, commitment, and thoughtful contributions were instrumental in reviewing and refining the data, strengthening the credibility of the Indicators, and ensuring the Index reflects both scientific rigor and the practical realities of the agri-food sector.</p>
     <ul class="ack-list">${(A.review || []).map(r => `<li><b>${esc(r.name)}</b>${r.org ? ` &ndash; <span>${esc(r.org)}</span>` : ''}</li>`).join('')}</ul>
-    <h2><span class="ak">C</span>Metrics review and approval</h2>
+    <h2><span class="ak">B</span>Metrics review and approval</h2>
     <p>The metrics recommended in the indicator review were then reviewed and approved in the Data and Metrics Committee meetings held between August and September 2026. We are grateful to the committee members for the time and care they gave to checking each metric, its source and its method, before it was included in Index 2.0.</p>
     <ul class="ack-list">${(A.validation || []).map(r => `<li><b>${esc(r.name)}</b>${r.org ? ` &ndash; <span>${esc(r.org)}</span>` : ''}</li>`).join('')}</ul>
-    <h2><span class="ak">D</span>Narratives feedback</h2>
+    <h2><span class="ak">C</span>Narratives feedback</h2>
     <p>Special thanks are extended to the partners who reviewed the draft indicator narratives and sent comments on the text, the charts and the data. Their feedback corrected errors, sharpened the wording and pointed to where the Index can improve.</p>
     <ul class="ack-list">${A.reviewers.map(r => `<li><b>${esc(r.name)}</b>${r.org ? ` &ndash; <span>${esc(r.org)}</span>` : ''}</li>`).join('')}${(A.reviewer_orgs || []).map(o => `<li><b>${esc(o)}</b></li>`).join('')}</ul>
     <p>Their contributions ensured that the Index is not only a technical compilation of metrics but also an accessible and meaningful resource that highlights both what is known and where knowledge gaps remain.</p>
-    <h2><span class="ak">E</span>Strategic partners</h2>
+    <h2><span class="ak">D</span>Strategic partners</h2>
     <p>We would also like to acknowledge the partners who provided support in the production of the Index and its launch:</p>
     <ul class="ack-list">
       <li><b>Communication</b> &ndash; <span>Winston Wilmont</span></li>
