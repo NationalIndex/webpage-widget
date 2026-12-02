@@ -1812,7 +1812,6 @@ function track(path, title, event) {
 })();
 function trackPage(kind, arg) {
   const names = {block: 'Block', faq: 'FAQ', explore: 'Explore', guide: 'How-to Guide', acknowledgments: 'Acknowledgments', metrics: 'Metric list'};
-  if (kind === 'thanks-draft') return;                    // unlisted page: not counted
   if (kind === 'indicator') return;                       // indicators are counted per metric (trackMetric)
   const path = kind === 'block' ? '/block/' + arg : kind in names ? '/' + kind : '/';
   track(path, kind === 'block' ? 'Block ' + ((B[arg] || {}).name || arg) : names[kind] || 'Home');
@@ -1834,8 +1833,7 @@ function route() {
   else if (kind === 'faq') viewGuide(true);
   else if (kind === 'explore') viewExplore();
   else if (kind === 'guide') viewGuide();
-  else if (kind === 'acknowledgments') viewAck();
-  else if (kind === 'thanks-draft') viewAck(true);   // unlisted: with funding and in-kind support, pending approval
+  else if (kind === 'acknowledgments') viewAck(true);
   else if (kind === 'metrics') viewMetrics();
   else if (kind === 'indicator') viewIndicator(decodeURIComponent(arg || ''), decodeURIComponent(met || ''));
   else viewHome();
